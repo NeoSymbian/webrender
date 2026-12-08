@@ -91,6 +91,9 @@ bitflags! {
         /// them with the red channel in the fragment shader. Used with multiply blending, on top
         /// of premultiplied alpha content, it has the effect of applying a mask to the content under ir.
         const IS_MASK = 1 << 4;
+
+        /// NeoSymbian: with IS_MASK, take the alpha channel instead of the red one (an RGBA image mask).
+        const MASK_FROM_ALPHA = 1 << 5;
     }
 }
 

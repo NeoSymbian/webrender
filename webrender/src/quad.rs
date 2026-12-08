@@ -1800,6 +1800,11 @@ pub fn prepare_clip_task(
             }
 
             for tile in clip_store.visible_mask_tiles(&clip_instance) {
+                let quad_flags = if tile.mask_from_alpha {
+                    quad_flags | QuadFlags::MASK_FROM_ALPHA
+                } else {
+                    quad_flags
+                };
                 let prim_address = write_layout_prim_blocks(
                     gpu_buffer,
                     &tile.tile_rect,
