@@ -72,6 +72,7 @@ varying highp vec2 vLocalPos;
 #define QF_APPLY_DEVICE_CLIP    2
 #define QF_USE_AA_SEGMENTS      8
 #define QF_IS_MASK              16
+#define QF_MASK_FROM_ALPHA      32
 
 #define INVALID_SEGMENT_INDEX   0xff
 
@@ -398,7 +399,8 @@ void main() {
     PrimitiveInfo prim = quad_primive_info();
 
     if ((prim.quad_flags & QF_IS_MASK) != 0) {
-        v_flags_is_mask = 1;
+        // NeoSymbian: 2 = the mask's coverage is its alpha (an RGBA image mask)
+        v_flags_is_mask = (prim.quad_flags & QF_MASK_FROM_ALPHA) != 0 ? 2 : 1;
     } else {
         v_flags_is_mask = 0;
     }
@@ -426,7 +428,9 @@ void main() {
     base_color *= antialiasing_fragment();
     vec4 output_color = pattern_fragment(base_color);
 
-    if (v_flags_is_mask != 0) {
+    if (v_flags_is_mask == 2) {
+        output_color = output_color.aaaa;
+    } else if (v_flags_is_mask != 0) {
         output_color = output_color.rrrr;
     }
 
