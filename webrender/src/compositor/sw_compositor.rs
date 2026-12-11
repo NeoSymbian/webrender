@@ -1946,6 +1946,10 @@ impl Compositor for SwCompositor {
             for &mut (_, _, ref mut clip_rect, _) in &mut self.frame_surfaces {
                 *clip_rect = clip_rect.intersection(&dirty_rect).unwrap_or_default();
             }
+        } else if dirty_rects.is_empty() && !self.use_native_compositor {
+            // NeoSymbian (browser WB9b): no dirty rectangle from WebRender's partial present (calculate_dirty_rects,
+            // one rect for a native compositor) means nothing changed: the framebuffer holds this frame already
+            self.frame_surfaces.clear();
         }
 
         self.occlude_surfaces();

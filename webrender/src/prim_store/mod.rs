@@ -479,6 +479,8 @@ pub struct VisibleMaskImageTile {
     pub tile_offset: TileOffset,
     pub tile_rect: LayoutRect,
     pub task_id: RenderTaskId,
+    /// NeoSymbian: the mask's coverage is its alpha (an RGBA image, as Servo's CSS masks), not its red (R8).
+    pub mask_from_alpha: bool,
 }
 
 /// Information about how to cache a border segment,

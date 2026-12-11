@@ -93,7 +93,7 @@
 //!
 
 use api::{BorderRadius, ClipMode, ImageMask, ClipId, ClipChainId};
-use api::{FillRule, ImageKey, ImageRendering};
+use api::{FillRule, ImageFormat, ImageKey, ImageRendering};
 use api::units::*;
 use crate::image_tiling::{self, Repetition};
 use crate::border::{ensure_no_corner_overlap, BorderRadiusAu};
@@ -1291,6 +1291,7 @@ impl ClipNodeInfo {
                                 tile_offset: tile.offset,
                                 tile_rect: tile.rect,
                                 task_id,
+                                mask_from_alpha: props.descriptor.format != ImageFormat::R8,
                             });
                         }
                     }
@@ -1310,6 +1311,7 @@ impl ClipNodeInfo {
                         tile_rect: rect,
                         tile_offset: TileOffset::zero(),
                         task_id,
+                        mask_from_alpha: props.descriptor.format != ImageFormat::R8,
                     });
 
                     visible_tiles = Some(tile_range_start .. mask_tiles.len());
